@@ -1,0 +1,2901 @@
+<html lang="bn"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>বিদ্যালয় পাঠ্যবই ও সামগ্রী বিতরণ রেজিস্টার — জানাফুল হাই স্কুল</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Bengali & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+      background-color: #f0f7f4;
+      color: #0f172a;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Print optimization */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      table { width: 100% !important; border-collapse: collapse !important; }
+      th, td {
+        border: 1px solid #334155 !important;
+        padding: 5px 7px !important;
+        font-size: 9.5pt !important;
+        color: #000000 !important;
+      }
+      thead {
+        background-color: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+    .print-only { display: none; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.right-4{right:1rem}.top-0{top:0px}.top-4{top:1rem}.z-40{z-index:40}.z-50{z-index:50}.col-span-2{grid-column:span 2 / span 2}.mx-auto{margin-left:auto;margin-right:auto}.ml-1{margin-left:0.25rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-4{margin-bottom:1rem}.ml-auto{margin-left:auto}.mr-1{margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-4{height:1rem}.h-8{height:2rem}.h-5{height:1.25rem}.max-h-56{max-height:14rem}.max-h-64{max-height:16rem}.max-h-80{max-height:20rem}.max-h-\[80vh\]{max-height:80vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-4{width:1rem}.w-full{width:100%}.w-14{width:3.5rem}.w-16{width:4rem}.w-24{width:6rem}.w-28{width:7rem}.w-56{width:14rem}.w-8{width:2rem}.w-5{width:1.25rem}.min-w-\[220px\]{min-width:220px}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-t-xl{border-top-left-radius:0.75rem;border-top-right-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.bg-\[\#f0f7f4\]{--tw-bg-opacity:1;background-color:rgb(240 247 244 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/50{background-color:rgb(236 253 245 / 0.5)}.bg-emerald-500\/30{background-color:rgb(16 185 129 / 0.3)}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-slate-700\/70{background-color:rgb(51 65 85 / 0.7)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-\[\#0b4f3a\]{--tw-bg-opacity:1;background-color:rgb(11 79 58 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/60{background-color:rgb(236 253 245 / 0.6)}.bg-emerald-50\/70{background-color:rgb(236 253 245 / 0.7)}.bg-indigo-50\/60{background-color:rgb(238 242 255 / 0.6)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-emerald-400\/25{background-color:rgb(52 211 153 / 0.25)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#0b4f3a\]{--tw-gradient-from:#0b4f3a var(--tw-gradient-from-position);--tw-gradient-to:rgb(11 79 58 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#0e6248\]{--tw-gradient-to:rgb(14 98 72 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0e6248 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#0b4f3a\]{--tw-gradient-to:#0b4f3a var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-3{padding:0.75rem}.p-2\.5{padding:0.625rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-1\.5{padding:0.375rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0{padding-bottom:0px}.pt-1{padding-top:0.25rem}.pb-3{padding-bottom:0.75rem}.pt-1\.5{padding-top:0.375rem}.pt-12{padding-top:3rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.text-\[\#0b4f3a\]{--tw-text-opacity:1;color:rgb(11 79 58 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.file\:mr-3::file-selector-button{margin-right:0.75rem}.file\:rounded-lg::file-selector-button{border-radius:0.5rem}.file\:border-0::file-selector-button{border-width:0px}.file\:bg-emerald-50::file-selector-button{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.file\:px-3::file-selector-button{padding-left:0.75rem;padding-right:0.75rem}.file\:py-1\.5::file-selector-button{padding-top:0.375rem;padding-bottom:0.375rem}.file\:text-xs::file-selector-button{font-size:0.75rem;line-height:1rem}.file\:font-bold::file-selector-button{font-weight:700}.file\:text-emerald-800::file-selector-button{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500\/50:hover{background-color:rgb(16 185 129 / 0.5)}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:bg-\[\#0e6248\]:hover{--tw-bg-opacity:1;background-color:rgb(14 98 72 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-700:hover{--tw-bg-opacity:1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50\/50:hover{background-color:rgb(236 253 245 / 0.5)}.hover\:bg-rose-200:hover{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50\/30:hover{background-color:rgb(236 253 245 / 0.3)}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50\/40:hover{background-color:rgb(236 253 245 / 0.4)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:file\:bg-emerald-100::file-selector-button:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}</style>
+<link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1B4F9C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="বুক রেজিস্টার">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="no-print fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="no-print bg-gradient-to-r from-[#0b4f3a] via-[#0e6248] to-[#0b4f3a] text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2.5 gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-book-open-reader text-xl text-amber-300"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold leading-tight">জানাফুল হাই স্কুল — পাঠ্যবই ও সামগ্রী বিতরণ রেজিস্টার</h1>
+            <p class="text-[11px] sm:text-xs text-emerald-100">WBBSE (V–X) | বাংলা মাধ্যম | মোবাইল ও কম্পিউটার</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span onclick="switchTab('print')" title="ক্লাউড ও মেইল সিঙ্ক সেটিংস" class="cursor-pointer hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] transition">
+            <i class="fa-brands fa-google text-amber-300"></i> janaphulhighschooldistribution@gmail.com
+            <span id="header-sync-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-400/25 text-[10px] text-emerald-200 font-bold">অটো-সিঙ্ক চালু</span>
+          </span>
+          <button onclick="switchTab('sms')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-paste"></i> রোল ও নাম পেস্ট / ছবি
+          </button>
+          <button onclick="downloadCleanHtml()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-file-code"></i> ক্লিন অ্যাপ (html)
+          </button>
+          <button onclick="printFilteredReport()" class="px-3 py-1.5 rounded-lg bg-emerald-500/30 hover:bg-emerald-500/50 border border-white/30 text-white font-bold text-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-print"></i> A4 প্রিন্ট
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Arranged in Easy Step-by-Step Workflow Order) -->
+      <nav class="flex overflow-x-auto gap-1.5 pt-1 pb-0 no-scrollbar">
+        <button data-tab="sms" onclick="switchTab('sms')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-xl text-xs sm:text-sm flex items-center gap-1.5 text-emerald-100 hover:bg-white/10 font-semibold">
+          <span class="w-4 h-4 rounded-full text-white text-[10px] inline-flex items-center justify-center bg-white/20">১</span>
+          <i class="fa-solid fa-paste"></i> ছাত্র যোগ (পেস্ট ও ছবি)
+        </button>
+        <button data-tab="entry" onclick="switchTab('entry')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-xl text-xs sm:text-sm flex items-center gap-1.5 text-emerald-100 hover:bg-white/10 font-semibold">
+          <span class="w-4 h-4 rounded-full text-white text-[10px] inline-flex items-center justify-center bg-white/20">২</span>
+          <i class="fa-solid fa-pen-to-square"></i> বই ও সামগ্রী এন্ট্রি
+        </button>
+        <button data-tab="list" onclick="switchTab('list')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-xl text-xs sm:text-sm flex items-center gap-1.5 text-emerald-100 hover:bg-white/10 font-semibold">
+          <span class="w-4 h-4 rounded-full text-white text-[10px] inline-flex items-center justify-center bg-white/20">৩</span>
+          <i class="fa-solid fa-list-check"></i> তালিকা ও এডিট
+        </button>
+        <button data-tab="search" onclick="switchTab('search')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-emerald-100 hover:bg-white/10">
+          <span class="w-4 h-4 rounded-full bg-white/20 text-white text-[10px] inline-flex items-center justify-center">৪</span>
+          <i class="fa-solid fa-magnifying-glass"></i> ছাত্র সার্চ
+        </button>
+        <button data-tab="print" onclick="switchTab('print')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-xl text-xs sm:text-sm flex items-center gap-1.5 text-emerald-100 hover:bg-white/10 font-semibold">
+          <span class="w-4 h-4 rounded-full text-white text-[10px] inline-flex items-center justify-center bg-white/20">৫</span>
+          <i class="fa-solid fa-print"></i> প্রিন্ট ও ব্যাকআপ
+        </button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-xl text-xs sm:text-sm flex items-center gap-1.5 bg-[#f0f7f4] text-[#0b4f3a] font-bold">
+          <span class="w-4 h-4 rounded-full text-white text-[10px] inline-flex items-center justify-center bg-emerald-700">৬</span>
+          <i class="fa-solid fa-gear"></i> সেটিংস
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
+
+    <!-- Global Year / Month / Class / Section Context Bar -->
+    <div class="no-print bg-white rounded-2xl shadow-sm border border-emerald-100 p-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5">
+          <label class="text-xs font-bold text-slate-600">বছর:</label>
+          <select id="global-year" onchange="syncGlobalFilters()" class="rounded-lg border border-emerald-300 bg-emerald-50/50 px-2.5 py-1.5 text-xs sm:text-sm font-bold text-emerald-950 focus:ring-2 focus:ring-emerald-500"><option value="ALL">সকল বছর</option><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option></select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label class="text-xs font-bold text-slate-600">মাস:</label>
+          <select id="global-month" onchange="syncGlobalFilters()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500"><option value="ALL">সম্পূর্ণ বছর</option><option value="জানুয়ারি">জানুয়ারি</option><option value="ফেব্রুয়ারি">ফেব্রুয়ারি</option><option value="মার্চ">মার্চ</option><option value="এপ্রিল">এপ্রিল</option><option value="মে">মে</option><option value="জুন">জুন</option><option value="জুলাই">জুলাই</option><option value="আগস্ট">আগস্ট</option><option value="সেপ্টেম্বর">সেপ্টেম্বর</option><option value="অক্টোবর">অক্টোবর</option><option value="নভেম্বর">নভেম্বর</option><option value="ডিসেম্বর">ডিসেম্বর</option></select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label class="text-xs font-bold text-slate-600">শ্রেণি:</label>
+          <select id="global-class" onchange="syncGlobalFilters()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500">
+            <option value="V">পঞ্চম শ্রেণি (Class V)</option>
+            <option value="VI">ষষ্ঠ শ্রেণি (Class VI)</option>
+            <option value="VII">সপ্তম শ্রেণি (Class VII)</option>
+            <option value="VIII">অষ্টম শ্রেণি (Class VIII)</option>
+            <option value="IX">নবম শ্রেণি (Class IX)</option>
+            <option value="X">দশম শ্রেণি (Class X)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label class="text-xs font-bold text-slate-600">সেকশন:</label>
+          <select id="global-section" onchange="syncGlobalFilters()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500"><option value="A">Section A</option><option value="B">Section B</option></select>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">সরকারি বই + সামগ্রী</span>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <span class="text-xs text-slate-600 font-semibold">মোট রেকর্ড: <strong id="header-total-count" class="text-emerald-800">2</strong> জন</span>
+        <button onclick="printFilteredReport()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i> এই সেকশন প্রিন্ট
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <div class="no-print grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <p class="text-[11px] font-bold text-slate-500" id="kpi-class-label">VIII-A মোট শিক্ষার্থী</p>
+        <p class="text-2xl font-bold text-emerald-800 mt-0.5" id="kpi-total-students">2</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <p class="text-[11px] font-bold text-slate-500">সব বই পেয়েছে</p>
+        <p class="text-2xl font-bold text-teal-600 mt-0.5" id="kpi-all-books">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <p class="text-[11px] font-bold text-slate-500">আংশিক / বাকি আছে</p>
+        <p class="text-2xl font-bold text-amber-600 mt-0.5" id="kpi-partial-books">2</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <p class="text-[11px] font-bold text-slate-500">মোট খাতা বিতরণ</p>
+        <p class="text-2xl font-bold text-indigo-700 mt-0.5" id="kpi-total-khata">0</p>
+      </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- TAB 1: COPY-PASTE STUDENTS & ATTENDANCE PHOTO SCANNER  -->
+    <!-- ====================================================== -->
+    <section id="tab-sms" class="no-print space-y-4 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Universal Copy-Paste Roll & Name Loader (Primary) -->
+        <div class="bg-white rounded-2xl shadow-sm border-2 border-emerald-300 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+              <i class="fa-solid fa-paste text-emerald-600"></i> রোল ও নাম কপি করে এখানে পেস্ট করুন
+            </h2>
+            <span id="paste-target-badge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold">টার্গেট: Class VIII - Section A (2027)</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>Excel, Google Sheets, WhatsApp, Word বা বাংলার শিক্ষা</strong>—যেকোনো জায়গা থেকে ছাত্রদের রোল ও নাম কপি করে নিচের বক্সে পেস্ট করুন। ট্যাব, কমা (,), ডট (.), ড্যাশ (-) বা শুধু নাম—সব ফরম্যাট অটো চিনে নেবে!
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="pasteFromClipboard()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow flex items-center gap-1.5">
+              <i class="fa-solid fa-clipboard"></i> ক্লিপবোর্ড থেকে পেস্ট করুন
+            </button>
+            <button type="button" onclick="insertPasteSample()" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-xs">
+              নমুনা দেখুন
+            </button>
+            <button type="button" onclick="clearPasteBox()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs ml-auto">
+              মুছুন
+            </button>
+          </div>
+
+          <textarea id="sms-bulk-textarea" rows="7" oninput="parsePastedStudents()" placeholder="উদাহরণ (যেকোনো ফরম্যাটে পেস্ট করুন):
+1	সৌভিক মণ্ডল
+2, অঙ্কিতা দাস, JHS-102
+3. রাহুল সরকার
+4 - প্রিয়াঙ্কা ঘোষ" class="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm font-mono focus:ring-2 focus:ring-emerald-500"></textarea>
+
+          <!-- Live Editable Preview of Pasted Students -->
+          <div id="paste-preview-wrapper" class="space-y-2.5 pt-2 border-t border-slate-200 hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-950">শনাক্তকৃত শিক্ষার্থী: <strong id="paste-detected-count" class="text-emerald-700">0</strong> জন (প্রয়োজনে এডিট করুন)</span>
+              <button type="button" onclick="addPastedPreviewRow()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">+ সারি যোগ</button>
+            </div>
+            <div class="max-h-56 overflow-y-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-emerald-50 text-emerald-950 font-bold sticky top-0">
+                  <tr>
+                    <th class="px-2 py-2 w-16">রোল</th>
+                    <th class="px-2 py-2">শিক্ষার্থীর নাম</th>
+                    <th class="px-2 py-2 w-24">ID (ঐচ্ছিক)</th>
+                    <th class="px-2 py-2 w-10 text-center">বাদ</th>
+                  </tr>
+                </thead>
+                <tbody id="paste-preview-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <button type="button" onclick="loadStudentsFromSMS()" class="w-full py-2.5 px-5 rounded-xl bg-[#0b4f3a] hover:bg-[#0e6248] text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-double"></i> এই শ্রেণি ও সেকশনে সব ছাত্র যুক্ত করুন
+          </button>
+        </div>
+
+        <!-- Attendance Photo Scanner (AI OCR) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+              <i class="fa-solid fa-camera text-emerald-600"></i> অ্যাটেনডেন্স খাতার ছবি থেকে নাম ও রোল স্ক্যান
+            </h2>
+            <span id="photo-target-badge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold">টার্গেট: Class VIII - Section A (2027)</span>
+          </div>
+          <p class="text-xs text-slate-600">
+            উপরের বার থেকে আগে <strong>শ্রেণি ও সেকশন</strong> সিলেক্ট করুন। এরপর অ্যাটেনডেন্স খাতার পরিষ্কার ছবি তুলুন বা গ্যালারি থেকে আপলোড করুন—AI স্বয়ংক্রিয়ভাবে বাংলা/ইংরেজি রোল ও নাম পড়ে তালিকা তৈরি করে দেবে।
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="cursor-pointer py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 text-center">
+              <i class="fa-solid fa-camera"></i> ক্যামেরা দিয়ে ছবি তুলুন
+              <input type="file" accept="image/*" capture="environment" onchange="handlePhotoSelect(event)" class="hidden">
+            </label>
+            <label class="cursor-pointer py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 text-center">
+              <i class="fa-solid fa-image"></i> গ্যালারি / কম্পিউটার থেকে ছবি নিন
+              <input type="file" accept="image/*" onchange="handlePhotoSelect(event)" class="hidden">
+            </label>
+          </div>
+
+          <div id="photo-preview-wrapper" class="hidden space-y-3">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50 max-h-64 flex items-center justify-center">
+              <img id="photo-preview-img" src="" alt="Attendance Preview" class="max-h-64 object-contain">
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="photo-scan-btn" type="button" onclick="scanAttendancePhoto()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#0b4f3a] hover:bg-[#0e6248] text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> ছবি থেকে নাম ও রোল স্ক্যান করুন
+              </button>
+              <button id="photo-clear-btn" type="button" onclick="clearPhotoScanner()" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs">
+                <i class="fa-solid fa-trash"></i> মুছুন
+              </button>
+            </div>
+            <div id="photo-scan-loading" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-2">
+              <i class="fa-solid fa-spinner fa-spin text-emerald-600"></i> AI খাতার ছবি থেকে নাম ও রোল পড়ছে, অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন...
+            </div>
+          </div>
+
+          <!-- Scanned Results Editable Table -->
+          <div id="photo-results-wrapper" class="hidden space-y-3 pt-2 border-t border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-950">শনাক্তকৃত শিক্ষার্থী: <strong id="scanned-count">0</strong> জন (প্রয়োজনে বানান এডিট করুন)</span>
+              <button type="button" onclick="addScannedRow()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">+ সারি যোগ</button>
+            </div>
+            <div class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-emerald-50 text-emerald-950 font-bold sticky top-0">
+                  <tr>
+                    <th class="px-2 py-2 w-16">রোল</th>
+                    <th class="px-2 py-2">শিক্ষার্থীর নাম</th>
+                    <th class="px-2 py-2 w-24">ID</th>
+                    <th class="px-2 py-2 w-10 text-center">বাদ</th>
+                  </tr>
+                </thead>
+                <tbody id="scanned-rows-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <button type="button" onclick="confirmLoadScannedStudents()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-double"></i> এই শ্রেণি ও সেকশনে সব নাম লোড করুন
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- TAB 2: DATA ENTRY FORM                                 -->
+    <!-- ====================================================== -->
+    <section id="tab-entry" class="no-print space-y-4 hidden">
+      <form id="entry-form" onsubmit="handleEntrySubmit(event)" class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 sm:p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <h2 class="text-base sm:text-lg font-bold text-emerald-950 flex items-center gap-2">
+            <i class="fa-solid fa-user-pen text-emerald-600"></i> শিক্ষার্থী ও সামগ্রী বিতরণ এন্ট্রি
+          </h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="switchTab('sms')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">
+              <i class="fa-solid fa-paste mr-1"></i> একসাথে ছাত্র পেস্ট করুন
+            </button>
+            <button type="button" onclick="resetEntryForm()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              <i class="fa-solid fa-rotate-left mr-1"></i> ফর্ম রিসেট
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Student Picker from Loaded Roster -->
+        <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center gap-2">
+          <label for="entry-quick-student" class="text-xs font-bold text-emerald-950 whitespace-nowrap flex items-center gap-1.5">
+            <i class="fa-solid fa-users text-emerald-700"></i> লোড করা ছাত্র থেকে বেছে নিন:
+          </label>
+          <select id="entry-quick-student" onchange="fillEntryFromQuickStudent()" class="flex-1 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500"><option value="">-- Class VIII-A থেকে ছাত্র বেছে নিন (2 জন) --</option><option value="0" data-roll="1" data-name="MOHANA HAZRA" data-id="ID-VIIIA-1" data-mobile="">রোল 1 — MOHANA HAZRA (ID-VIIIA-1)</option><option value="1" data-roll="1" data-name="MAHANA HAZRA" data-id="ID-VIIIA-1" data-mobile="">রোল 1 — MAHANA HAZRA (ID-VIIIA-1)</option></select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">রোল নম্বর *</label>
+            <input id="entry-roll" type="text" required="" placeholder="যেমন: 1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div class="lg:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">শিক্ষার্থীর নাম *</label>
+            <input id="entry-name" type="text" required="" placeholder="যেমন: সৌভিক মণ্ডল" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Student ID (ঐচ্ছিক)</label>
+            <input id="entry-student-id" type="text" placeholder="যেমন: JHS-101" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">মোবাইল (ঐচ্ছিক)</label>
+            <input id="entry-mobile" type="tel" placeholder="10 সংখ্যার নম্বর" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+
+        <!-- Textbooks Checklist -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-bold text-emerald-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-book text-emerald-600"></i> WBBSE পাঠ্যবই নির্বাচন করুন
+            </h3>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleAllEntryBooks(true)" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold">সব টিক দিন</button>
+              <button type="button" onclick="toggleAllEntryBooks(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">সব আনচেক</button>
+            </div>
+          </div>
+          <div id="entry-books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <label class="p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer flex items-start gap-2.5 bg-white transition">
+          <input type="checkbox" name="entry-book" value="bk_ben1" class="mt-0.5 w-4 h-4 text-emerald-600 rounded">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">বাংলা (প্রথম ভাষা)</div>
+            <div class="text-[11px] text-slate-500">সাহিত্যমেলা / পাতাবাহার</div>
+          </div>
+        </label>
+      
+        <label class="p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer flex items-start gap-2.5 bg-white transition">
+          <input type="checkbox" name="entry-book" value="bk_bensupp" class="mt-0.5 w-4 h-4 text-emerald-600 rounded">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">বাংলা সহায়ক পাঠ</div>
+            <div class="text-[11px] text-slate-500">ভাষাপাঠ</div>
+          </div>
+        </label>
+      
+        <label class="p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer flex items-start gap-2.5 bg-white transition">
+          <input type="checkbox" name="entry-book" value="bk_eng" class="mt-0.5 w-4 h-4 text-emerald-600 rounded">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">ইংরেজি (দ্বিতীয় ভাষা)</div>
+            <div class="text-[11px] text-slate-500">Butterfly / Bliss</div>
+          </div>
+        </label>
+      
+        <label class="p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer flex items-start gap-2.5 bg-white transition">
+          <input type="checkbox" name="entry-book" value="bk_math" class="mt-0.5 w-4 h-4 text-emerald-600 rounded">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">গণিত</div>
+            <div class="text-[11px] text-slate-500">আমার গণিত / গণিত প্রভা</div>
+          </div>
+        </label>
+      
+        <label class="p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer flex items-start gap-2.5 bg-white transition">
+          <input type="checkbox" name="entry-book" value="bk_env" class="mt-0.5 w-4 h-4 text-emerald-600 rounded">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">আমাদের পরিবেশ / বিজ্ঞান</div>
+            <div class="text-[11px] text-slate-500">WBBSE নির্ধারিত</div>
+          </div>
+        </label>
+      
+        <label class="p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer flex items-start gap-2.5 bg-white transition">
+          <input type="checkbox" name="entry-book" value="bk_health" class="mt-0.5 w-4 h-4 text-emerald-600 rounded">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">স্বাস্থ্য ও শারীরশিক্ষা</div>
+            <div class="text-[11px] text-slate-500">স্বাস্থ্য ও শারীরশিক্ষা</div>
+          </div>
+        </label>
+      </div>
+        </div>
+
+        <!-- Other School Materials -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+          <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-bold text-indigo-950"><i class="fa-solid fa-book-open mr-1 text-indigo-600"></i> খাতা বিতরণের সংখ্যা</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="adjustKhata(-1)" class="w-8 h-8 rounded-lg bg-white border border-indigo-200 font-bold text-indigo-800 hover:bg-indigo-100">-</button>
+                <input id="entry-khata-qty" type="number" min="0" max="20" value="0" class="w-14 text-center rounded-lg border border-indigo-300 py-1 text-sm font-bold text-indigo-950 bg-white">
+                <button type="button" onclick="adjustKhata(1)" class="w-8 h-8 rounded-lg bg-white border border-indigo-200 font-bold text-indigo-800 hover:bg-indigo-100">+</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setKhata(0)" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-700 hover:bg-indigo-100">0 টি</button>
+              <button type="button" onclick="setKhata(2)" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-indigo-800 hover:bg-indigo-100">2 টি</button>
+              <button type="button" onclick="setKhata(4)" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-indigo-800 hover:bg-indigo-100">4 টি</button>
+              <button type="button" onclick="setKhata(6)" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-indigo-800 hover:bg-indigo-100">6 টি</button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100 space-y-2">
+            <span class="block text-xs sm:text-sm font-bold text-emerald-950"><i class="fa-solid fa-box-open mr-1 text-emerald-600"></i> অন্যান্য সরকারি সামগ্রী</span>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 bg-white px-2.5 py-2 rounded-lg border border-emerald-200 cursor-pointer">
+                <input type="checkbox" name="entry-mat" value="mat_diary" class="w-4 h-4 text-emerald-600 rounded"> স্কুল ডায়েরি
+              </label>
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 bg-white px-2.5 py-2 rounded-lg border border-emerald-200 cursor-pointer">
+                <input type="checkbox" name="entry-mat" value="mat_bag" class="w-4 h-4 text-emerald-600 rounded"> স্কুল ব্যাগ
+              </label>
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 bg-white px-2.5 py-2 rounded-lg border border-emerald-200 cursor-pointer">
+                <input type="checkbox" name="entry-mat" value="mat_u1" class="w-4 h-4 text-emerald-600 rounded"> ইউনিফর্ম (সেট-১)
+              </label>
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 bg-white px-2.5 py-2 rounded-lg border border-emerald-200 cursor-pointer">
+                <input type="checkbox" name="entry-mat" value="mat_u2" class="w-4 h-4 text-emerald-600 rounded"> ইউনিফর্ম (সেট-২)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">বিতরণের তারিখ</label>
+            <input id="entry-date" type="date" required="" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">মন্তব্য (ঐচ্ছিক)</label>
+            <input id="entry-note" type="text" placeholder="যেমন: অভিভাবক গ্রহণ করেছেন" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          </div>
+          <button type="submit" class="w-full py-2.5 px-5 rounded-xl bg-[#0b4f3a] hover:bg-[#0e6248] text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> বিতরণ সেভ করুন
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- TAB 3: DISTRIBUTION LIST, FILTER & A4 PRINT VIEW       -->
+    <!-- ====================================================== -->
+    <section id="tab-list" class="space-y-4 hidden">
+      <!-- Print Only Official School Header -->
+      <div class="print-only text-center border-b-2 border-slate-800 pb-3 mb-4">
+        <h2 class="text-xl font-bold">জানাফুল হাই স্কুল (উঃ মাঃ)</h2>
+        <p class="text-sm font-semibold">সরকারি পাঠ্যবই ও বিদ্যালয় সামগ্রী বিতরণ রেজিস্টার (WBBSE)</p>
+        <p id="print-meta-info" class="text-xs font-bold mt-1">বছর: 2027 | মাস: সম্পূর্ণ বছর | শ্রেণি: VIII | সেকশন: A | মোট রেকর্ড: 2</p>
+      </div>
+
+      <!-- Filter & Quick Search Controls -->
+      <div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-1 min-w-[220px]">
+            <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+            <input id="list-quick-search" type="text" oninput="renderList()" placeholder="নাম, রোল, Student ID বা বইয়ের নাম দিয়ে খুঁজুন..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="clearFilterItems()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">ফিল্টার মুছুন</button>
+            <button type="button" onclick="printFilteredReport()" class="px-3.5 py-1.5 rounded-lg bg-[#0b4f3a] hover:bg-[#0e6248] text-white text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i> A4 প্রিন্ট
+            </button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-bold text-slate-500">সামগ্রী অনুযায়ী ফিল্টার করুন:</span>
+          <div id="filter-item-chips" class="flex flex-wrap gap-1.5"><button type="button" onclick="toggleFilterItem('bk_ben1')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">বাংলা (প্রথম ভাষা)</button><button type="button" onclick="toggleFilterItem('bk_bensupp')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">বাংলা সহায়ক পাঠ</button><button type="button" onclick="toggleFilterItem('bk_eng')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">ইংরেজি (দ্বিতীয় ভাষা)</button><button type="button" onclick="toggleFilterItem('bk_math')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">গণিত</button><button type="button" onclick="toggleFilterItem('bk_env')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">আমাদের পরিবেশ / বিজ্ঞান</button><button type="button" onclick="toggleFilterItem('bk_health')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">স্বাস্থ্য ও শারীরশিক্ষা</button><button type="button" onclick="toggleFilterItem('mat_khata')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">খাতা</button><button type="button" onclick="toggleFilterItem('mat_diary')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">স্কুল ডায়েরি</button><button type="button" onclick="toggleFilterItem('mat_bag')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">স্কুল ব্যাগ</button><button type="button" onclick="toggleFilterItem('mat_u1')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">ইউনিফর্ম (সেট-১)</button><button type="button" onclick="toggleFilterItem('mat_u2')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50">ইউনিফর্ম (সেট-২)</button></div>
+        </div>
+      </div>
+
+      <!-- Records Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-emerald-50 text-emerald-950 font-bold border-b border-emerald-100">
+            <tr>
+              <th class="px-3 py-2.5 w-16">রোল</th>
+              <th class="px-3 py-2.5">শিক্ষার্থীর নাম ও ID</th>
+              <th class="px-3 py-2.5">পাঠ্যবই / সামগ্রী</th>
+              <th class="px-3 py-2.5 text-center w-16">পরিমাণ</th>
+              <th class="px-3 py-2.5 w-28">তারিখ</th>
+              <th class="px-3 py-2.5">মন্তব্য</th>
+              <th class="no-print px-3 py-2.5 text-center w-24">অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="list-table-body" class="divide-y divide-slate-100">
+        <tr class="hover:bg-emerald-50/40">
+          <td class="px-3 py-2 font-bold text-emerald-950">1</td>
+          <td class="px-3 py-2">
+            <div class="font-bold text-slate-800">MOHANA HAZRA</div>
+            <div class="text-[11px] text-slate-500">ID-VIIIA-1 </div>
+          </td>
+          <td class="px-3 py-2 font-semibold text-emerald-900">খাতা</td>
+          <td class="px-3 py-2 text-center font-bold">0</td>
+          <td class="px-3 py-2 text-xs text-slate-600">2026-12-31</td>
+          <td class="px-3 py-2 text-xs text-slate-500">কপি-পেস্ট তালিকা থেকে লোড</td>
+          <td class="no-print px-3 py-2 text-center whitespace-nowrap">
+            <button onclick="openEditModal('paste_1798746545536_ktcc')" class="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg" title="এডিট"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button onclick="deleteRecord('paste_1798746545536_ktcc')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="মুছুন"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-emerald-50/40">
+          <td class="px-3 py-2 font-bold text-emerald-950">1</td>
+          <td class="px-3 py-2">
+            <div class="font-bold text-slate-800">MAHANA HAZRA</div>
+            <div class="text-[11px] text-slate-500">ID-VIIIA-1 </div>
+          </td>
+          <td class="px-3 py-2 font-semibold text-emerald-900">বাংলা (প্রথম ভাষা)</td>
+          <td class="px-3 py-2 text-center font-bold">1</td>
+          <td class="px-3 py-2 text-xs text-slate-600">2027-01-02</td>
+          <td class="px-3 py-2 text-xs text-slate-500">-</td>
+          <td class="no-print px-3 py-2 text-center whitespace-nowrap">
+            <button onclick="openEditModal('rec_1798746600949_gn1d')" class="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg" title="এডিট"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button onclick="deleteRecord('rec_1798746600949_gn1d')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="মুছুন"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      </tbody>
+        </table>
+      </div>
+
+      <!-- Print Only Official Signature Footer -->
+      <div class="print-only pt-12 mt-8">
+        <div class="flex justify-between items-end px-4">
+          <div class="text-center">
+            <div class="border-t border-slate-800 w-56 pt-1.5 font-bold text-xs" id="print-sig-left">শ্রেণি শিক্ষক / লাইব্রেরিয়ান-এর স্বাক্ষর</div>
+            <div class="text-[10px] text-slate-600 mt-0.5">তারিখ ও সীল</div>
+          </div>
+          <div class="text-center">
+            <div class="border-t border-slate-800 w-56 pt-1.5 font-bold text-xs">প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক-এর স্বাক্ষর</div>
+            <div class="text-[10px] text-slate-600 mt-0.5">জানাফুল হাই স্কুল</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- TAB 4: STUDENT SEARCH & MULTI-YEAR HISTORY             -->
+    <!-- ====================================================== -->
+    <section id="tab-search" class="no-print hidden space-y-4">
+      <form onsubmit="handleAdvancedSearch(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+        <h2 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass text-emerald-600"></i> ছাত্র সার্চ ও সকল বছরের বিতরণ ইতিহাস
+        </h2>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="advanced-search-input" type="text" placeholder="শিক্ষার্থীর নাম, রোল, Student ID, মোবাইল নম্বর বা বছর লিখুন..." class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500">
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#0b4f3a] hover:bg-[#0e6248] text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-search"></i> খুঁজুন
+          </button>
+        </div>
+      </form>
+      <div id="search-results-container"></div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- TAB 5: A4 PRINT, GOOGLE CLOUD AUTO-SYNC & BACKUP       -->
+    <!-- ====================================================== -->
+    <section id="tab-print" class="no-print space-y-4 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- A4 Print Center -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <h2 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+            <i class="fa-solid fa-print text-emerald-600"></i> A4 রিপোর্ট প্রিন্ট সেন্টার
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">উপরের বছর, মাস, শ্রেণি, সেকশন এবং "তালিকা ও এডিট" ট্যাবের সিলেক্টিভ সামগ্রী ফিল্টার অনুযায়ী রিপোর্ট প্রিন্ট বা PDF সেভ করুন।</p>
+          <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100 space-y-1.5">
+            <label for="print-signatory-select" class="block text-xs font-bold text-emerald-950">প্রিন্টের নিচে স্বাক্ষরকারীর পদবি (বাম দিক):</label>
+            <select id="print-signatory-select" onchange="updatePrintSignatory()" class="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500">
+              <option value="শ্রেণি শিক্ষক / লাইব্রেরিয়ান">শ্রেণি শিক্ষক / লাইব্রেরিয়ান</option>
+              <option value="শ্রেণি শিক্ষক">শুধুমাত্র শ্রেণি শিক্ষক</option>
+              <option value="লাইব্রেরিয়ান">শুধুমাত্র লাইব্রেরিয়ান</option>
+            </select>
+          </div>
+          <button onclick="printFilteredReport()" class="w-full py-3 rounded-xl bg-[#0b4f3a] hover:bg-[#0e6248] text-white font-bold shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-print"></i> এখনই A4 প্রিন্ট করুন
+          </button>
+        </div>
+
+        <!-- Local & Direct Gmail Backup -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <h2 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+            <i class="fa-brands fa-google text-rose-500"></i> গুগল একাউন্ট ও ডেটা ব্যাকআপ
+          </h2>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-2">
+            <i class="fa-solid fa-envelope text-emerald-600"></i> janaphulhighschooldistribution@gmail.com
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="exportCSV()" class="py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+              <i class="fa-solid fa-file-excel"></i> Excel / CSV ডাউনলোড
+            </button>
+            <button onclick="exportJSON()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+              <i class="fa-solid fa-download"></i> JSON ব্যাকআপ
+            </button>
+          </div>
+          <button onclick="openGmailBackup()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Gmail-এ ব্যাকআপ পাঠান
+          </button>
+          <div class="pt-2 border-t border-slate-100">
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">JSON ব্যাকআপ থেকে রিস্টোর করুন:</label>
+            <input type="file" accept=".json" onchange="importJSON(event)" class="text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100">
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Cloud & Gmail Auto-Sync Panel -->
+      <div class="bg-white rounded-2xl shadow-sm border border-emerald-200 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i> গুগল একাউন্টে অটো-সেভ ও রিয়েল-টাইম আপডেট (Google Sheets + Gmail)
+          </h2>
+          <span id="cloud-last-sync" class="text-xs font-semibold text-slate-500">সর্বশেষ সিঙ্ক: ১/১/২০২৭, ১:২০:০৫ AM</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Google Apps Script Web App URL:</label>
+              <div class="flex gap-2">
+                <input id="sync-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500">
+                <button onclick="saveSyncConfig()" class="px-4 py-2 rounded-xl bg-[#0b4f3a] hover:bg-[#0e6248] text-white font-bold text-xs sm:text-sm shrink-0">সংযুক্ত করুন</button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2 bg-emerald-50/60 p-3 rounded-xl border border-emerald-100">
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+                <input id="sync-auto-toggle" type="checkbox" onchange="saveSyncConfig()" class="w-4 h-4 text-emerald-600 rounded" checked=""> ডেটা চেঞ্জ হলে অটো আপডেট হবে (Auto-Sync)
+              </label>
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+                <input id="sync-email-toggle" type="checkbox" onchange="saveSyncConfig()" class="w-4 h-4 text-emerald-600 rounded"> আপডেটের সাথে Gmail-এ কপি পাঠান
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="pushToCloud(false)" class="py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-up"></i> এখনই ক্লাউডে সেভ করুন
+              </button>
+              <button onclick="pullFromCloud()" class="py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-down"></i> ক্লাউড থেকে আপডেট লোড করুন
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Google Apps Script কোড (Google Sheet → Extensions → Apps Script):</span>
+              <button onclick="copyAppsScriptCode()" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-copy"></i> Apps Script কোড কপি করুন
+              </button>
+            </div>
+            <textarea id="apps-script-preview" readonly="" rows="7" class="w-full rounded-xl bg-slate-900 text-emerald-300 font-mono text-[11px] p-3 focus:outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- TAB 6: SETTINGS, YEARS, SECTIONS & BOOK CATALOG        -->
+    <!-- ====================================================== -->
+    <section id="tab-settings" class="no-print grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="space-y-4">
+        <!-- Year Management -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <h2 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+            <i class="fa-solid fa-calendar-days text-emerald-600"></i> শিক্ষাবর্ষ ব্যবস্থাপনা
+          </h2>
+          <div id="settings-year-list" class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">2027</span><span class="px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">2026</span><span class="px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">2025</span></div>
+          <div class="flex gap-2">
+            <input id="manual-year-input" type="number" min="2020" max="2050" placeholder="নতুন বছর (যেমন: 2028)" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <button onclick="addManualYear()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">যোগ করুন</button>
+          </div>
+          <button onclick="autoRolloverYear()" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus"></i> পরবর্তী নতুন বছর অটো তৈরি করুন
+          </button>
+        </div>
+
+        <!-- Section Management (Default A & B, Add / Remove anytime) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-emerald-200 p-5 space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-emerald-600"></i> সেকশন ব্যবস্থাপনা (বাড়ানো / কমানো)
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              বর্তমানে চালু থাকা সেকশনগুলো নিচে দেখাচ্ছে। প্রয়োজনে নতুন সেকশন (যেমন: C, D) যোগ করুন অথবা অতিরিক্ত সেকশন বাদ দিন।
+            </p>
+          </div>
+          <div id="settings-section-list" class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">
+            Section A
+            <button type="button" onclick="removeSection('A')" title="সেকশন বাদ দিন" class="w-5 h-5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></button>
+          </span>
+        
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">
+            Section B
+            <button type="button" onclick="removeSection('B')" title="সেকশন বাদ দিন" class="w-5 h-5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></button>
+          </span>
+        </div>
+          <div class="flex gap-2">
+            <input id="manual-section-input" type="text" maxlength="6" placeholder="নতুন সেকশন (যেমন: C বা D)" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase">
+            <button onclick="addManualSection()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">যোগ করুন</button>
+          </div>
+          <button onclick="autoAddNextSection()" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus"></i> পরবর্তী সেকশন অটো যোগ করুন (যেমন: C, D...)
+          </button>
+        </div>
+      </div>
+
+      <!-- Book Catalog (Historical Integrity Protected) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <h2 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+          <i class="fa-solid fa-book text-emerald-600"></i> পাঠ্যবই ও সামগ্রী তালিকা (নাম পরিবর্তন সুরক্ষিত)
+        </h2>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+          <strong>সুরক্ষা নিয়ম:</strong> এখান থেকে কোনো বই বা সামগ্রীর নাম পরিবর্তন করলে শুধু নতুন এন্ট্রিতে দেখাবে—<strong>পুরনো বছরের রেকর্ডের নাম অটো পরিবর্তন হবে না।</strong> প্রয়োজনে পুরনো রেকর্ডে ম্যানুয়াল এডিট করুন।
+        </div>
+        <div class="flex gap-2">
+          <input id="new-book-input" type="text" placeholder="নতুন বই বা সামগ্রীর নাম..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <button onclick="addNewBookItem()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">যোগ করুন</button>
+        </div>
+        <div id="settings-book-list" class="divide-y divide-slate-100 border border-slate-200 rounded-xl max-h-80 overflow-y-auto">
+          <div class="flex items-center justify-between px-3 py-2.5">
+            <span class="text-sm font-semibold text-slate-800">বাংলা (প্রথম ভাষা)</span>
+            <button onclick="openRenameModal('bk_ben1')" class="px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">নাম পরিবর্তন</button>
+          </div>
+        
+          <div class="flex items-center justify-between px-3 py-2.5">
+            <span class="text-sm font-semibold text-slate-800">বাংলা সহায়ক পাঠ</span>
+            <button onclick="openRenameModal('bk_bensupp')" class="px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">নাম পরিবর্তন</button>
+          </div>
+        
+          <div class="flex items-center justify-between px-3 py-2.5">
+            <span class="text-sm font-semibold text-slate-800">ইংরেজি (দ্বিতীয় ভাষা)</span>
+            <button onclick="openRenameModal('bk_eng')" class="px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">নাম পরিবর্তন</button>
+          </div>
+        
+          <div class="flex items-center justify-between px-3 py-2.5">
+            <span class="text-sm font-semibold text-slate-800">গণিত</span>
+            <button onclick="openRenameModal('bk_math')" class="px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">নাম পরিবর্তন</button>
+          </div>
+        
+          <div class="flex items-center justify-between px-3 py-2.5">
+            <span class="text-sm font-semibold text-slate-800">আমাদের পরিবেশ / বিজ্ঞান</span>
+            <button onclick="openRenameModal('bk_env')" class="px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">নাম পরিবর্তন</button>
+          </div>
+        
+          <div class="flex items-center justify-between px-3 py-2.5">
+            <span class="text-sm font-semibold text-slate-800">স্বাস্থ্য ও শারীরশিক্ষা</span>
+            <button onclick="openRenameModal('bk_health')" class="px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">নাম পরিবর্তন</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Record Modal -->
+  <div id="edit-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden">
+      <div class="bg-[#0b4f3a] text-white px-5 py-3 flex items-center justify-between">
+        <h3 class="font-bold text-sm">বিতরণ রেকর্ড ম্যানুয়াল এডিট</h3>
+        <button onclick="closeEditModal()" class="text-emerald-200 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleEditSave(event)" class="p-5 space-y-3 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="edit-id">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">রোল</label>
+            <input id="edit-roll" required="" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">শিক্ষার্থীর নাম</label>
+            <input id="edit-name" required="" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Student ID</label>
+            <input id="edit-student-id" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">মোবাইল</label>
+            <input id="edit-mobile" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-amber-800 mb-1">সামগ্রীর নাম (ম্যানুয়াল পরিবর্তন অনুমোদিত)</label>
+            <input id="edit-item-name" required="" class="w-full rounded-lg border border-amber-400 bg-amber-50 px-3 py-1.5 text-sm font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">পরিমাণ</label>
+            <input id="edit-qty" type="number" min="0" required="" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">তারিখ</label>
+            <input id="edit-date" type="date" required="" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">মন্তব্য</label>
+          <input id="edit-note" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold">বাতিল</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-[#0b4f3a] text-white text-xs font-bold">আপডেট করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rename Item Modal -->
+  <div id="rename-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="bg-[#0b4f3a] text-white px-5 py-3 flex items-center justify-between">
+        <h3 class="font-bold text-sm">বই / সামগ্রীর নাম পরিবর্তন</h3>
+        <button onclick="closeRenameModal()" class="text-emerald-200 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-3">
+        <input type="hidden" id="rename-id">
+        <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200 p-2.5 rounded-lg">
+          পুরনো বছরের বিতরণকৃত রেকর্ডের নাম <strong>অটো পরিবর্তন হবে না</strong>।
+        </p>
+        <input id="rename-input" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        <div class="flex justify-end gap-2">
+          <button onclick="closeRenameModal()" class="px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">বাতিল</button>
+          <button onclick="confirmRename()" class="px-4 py-1.5 rounded-lg bg-[#0b4f3a] text-white text-xs font-bold">সেভ করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
+    const DEFAULT_BOOKS = [
+      { id: 'bk_ben1', name: 'বাংলা (প্রথম ভাষা)', sub: 'সাহিত্যমেলা / পাতাবাহার' },
+      { id: 'bk_bensupp', name: 'বাংলা সহায়ক পাঠ', sub: 'ভাষাপাঠ' },
+      { id: 'bk_eng', name: 'ইংরেজি (দ্বিতীয় ভাষা)', sub: 'Butterfly / Bliss' },
+      { id: 'bk_math', name: 'গণিত', sub: 'আমার গণিত / গণিত প্রভা' },
+      { id: 'bk_env', name: 'আমাদের পরিবেশ / বিজ্ঞান', sub: 'WBBSE নির্ধারিত' },
+      { id: 'bk_health', name: 'স্বাস্থ্য ও শারীরশিক্ষা', sub: 'স্বাস্থ্য ও শারীরশিক্ষা' }
+    ];
+
+    const MATERIALS = [
+      { id: 'mat_khata', name: 'খাতা' },
+      { id: 'mat_diary', name: 'স্কুল ডায়েরি' },
+      { id: 'mat_bag', name: 'স্কুল ব্যাগ' },
+      { id: 'mat_u1', name: 'ইউনিফর্ম (সেট-১)' },
+      { id: 'mat_u2', name: 'ইউনিফর্ম (সেট-২)' }
+    ];
+
+    let state = {
+      years: [2025, 2026, 2027],
+      sections: ['A', 'B'],
+      printSignatory: 'শ্রেণি শিক্ষক / লাইব্রেরিয়ান',
+      books: JSON.parse(JSON.stringify(DEFAULT_BOOKS)),
+      records: [],
+      selectedFilterItems: []
+    };
+
+    const STORAGE_KEY = 'janaphul_wbbse_dist_v2';
+    const SYNC_CONFIG_KEY = 'janaphul_wbbse_sync_v1';
+
+    let syncConfig = {
+      scriptUrl: '',
+      autoSync: true,
+      sendEmail: false,
+      lastSynced: ''
+    };
+    let autoSyncTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.years) state.years = parsed.years;
+          if (Array.isArray(parsed.sections) && parsed.sections.length > 0) state.sections = parsed.sections;
+          if (parsed.printSignatory) state.printSignatory = parsed.printSignatory;
+          if (parsed.books) state.books = parsed.books;
+          if (parsed.records) state.records = parsed.records;
+        }
+        const rawSync = localStorage.getItem(SYNC_CONFIG_KEY);
+        if (rawSync) {
+          syncConfig = { ...syncConfig, ...JSON.parse(rawSync) };
+        }
+      } catch (e) { console.warn(e); }
+    }
+
+    function saveState(skipCloudSync = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          years: state.years,
+          sections: state.sections,
+          printSignatory: state.printSignatory,
+          books: state.books,
+          records: state.records
+        }));
+      } catch (e) { console.warn(e); }
+
+      if (!skipCloudSync && syncConfig.scriptUrl && syncConfig.autoSync) {
+        scheduleAutoSync();
+      }
+    }
+
+    function updateSyncUI() {
+      const urlInput = document.getElementById('sync-script-url');
+      const autoCb = document.getElementById('sync-auto-toggle');
+      const emailCb = document.getElementById('sync-email-toggle');
+      const lastEl = document.getElementById('cloud-last-sync');
+      const badge = document.getElementById('header-sync-badge');
+
+      if (urlInput) urlInput.value = syncConfig.scriptUrl || '';
+      if (autoCb) autoCb.checked = !!syncConfig.autoSync;
+      if (emailCb) emailCb.checked = !!syncConfig.sendEmail;
+      if (lastEl) lastEl.textContent = syncConfig.lastSynced ? `সর্বশেষ সিঙ্ক: ${syncConfig.lastSynced}` : 'এখনো সিঙ্ক হয়নি';
+      if (badge) {
+        if (syncConfig.scriptUrl) {
+          badge.textContent = syncConfig.autoSync ? 'অটো-সিঙ্ক চালু' : 'সংযুক্ত';
+          badge.className = 'ml-1 px-1.5 py-0.5 rounded-full bg-emerald-400/25 text-[10px] text-emerald-200 font-bold';
+        } else {
+          badge.textContent = 'অফলাইন';
+          badge.className = 'ml-1 px-1.5 py-0.5 rounded-full bg-slate-700/70 text-[10px] text-amber-200';
+        }
+      }
+    }
+
+    function saveSyncConfig() {
+      syncConfig.scriptUrl = (document.getElementById('sync-script-url')?.value || '').trim();
+      syncConfig.autoSync = !!document.getElementById('sync-auto-toggle')?.checked;
+      syncConfig.sendEmail = !!document.getElementById('sync-email-toggle')?.checked;
+      try {
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+      } catch (e) { console.warn(e); }
+      updateSyncUI();
+      showToast(syncConfig.scriptUrl ? 'গুগল ক্লাউড ও মেইল সিঙ্ক সেটিংস সংরক্ষিত হয়েছে!' : 'সিঙ্ক URL মুছে ফেলা হয়েছে।');
+    }
+
+    function scheduleAutoSync() {
+      if (autoSyncTimer) clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(() => {
+        pushToCloud(true);
+      }, 1500);
+    }
+
+    async function pushToCloud(isAuto = false) {
+      if (!syncConfig.scriptUrl) {
+        if (!isAuto) showToast('প্রথমে Google Apps Script URL সংযুক্ত করুন।', 'warning');
+        return;
+      }
+      const badge = document.getElementById('header-sync-badge');
+      if (badge) badge.textContent = 'সিঙ্ক হচ্ছে...';
+
+      try {
+        const res = await fetch(syncConfig.scriptUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'save',
+            account: 'janaphulhighschooldistribution@gmail.com',
+            sendEmail: syncConfig.sendEmail,
+            payload: {
+              years: state.years,
+              sections: state.sections,
+              books: state.books,
+              records: state.records
+            }
+          })
+        });
+        const data = await res.json();
+        if (data && data.status === 'ok') {
+          syncConfig.lastSynced = new Date().toLocaleString('bn-BD');
+          localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+          updateSyncUI();
+          showToast(isAuto ? 'পরিবর্তন গুগল ক্লাউডে অটো-আপডেট হয়েছে!' : 'সকল তথ্য গুগল ক্লাউড ও মেইলে সফলভাবে সেভ হয়েছে!');
+        } else {
+          throw new Error(data?.message || 'Sync error');
+        }
+      } catch (err) {
+        console.error(err);
+        updateSyncUI();
+        showToast('ক্লাউড সিঙ্ক ব্যর্থ হয়েছে। Apps Script URL ও ইন্টারনেট চেক করুন।', 'error');
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!syncConfig.scriptUrl) {
+        showToast('প্রথমে Google Apps Script URL সংযুক্ত করুন।', 'warning');
+        return;
+      }
+      try {
+        const sep = syncConfig.scriptUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${syncConfig.scriptUrl}${sep}action=load`);
+        const data = await res.json();
+        if (data && data.status === 'ok' && data.payload) {
+          if (data.payload.years) state.years = data.payload.years;
+          if (Array.isArray(data.payload.sections) && data.payload.sections.length > 0) state.sections = data.payload.sections;
+          if (data.payload.books) state.books = data.payload.books;
+          if (data.payload.records) state.records = data.payload.records;
+          saveState(true);
+          syncConfig.lastSynced = new Date().toLocaleString('bn-BD');
+          localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+          renderAll();
+          updateSyncUI();
+          showToast(`ক্লাউড থেকে ${state.records.length} টি রেকর্ড আপডেট করা হয়েছে!`);
+        } else {
+          showToast('ক্লাউডে এখনো কোনো ডেটা সেভ করা নেই।', 'warning');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('ক্লাউড থেকে ডেটা লোড করা যায়নি।', 'error');
+      }
+    }
+
+    function openGmailBackup() {
+      const to = 'janaphulhighschooldistribution@gmail.com';
+      const today = new Date().toLocaleDateString('bn-BD');
+      const subject = encodeURIComponent(`জানাফুল হাই স্কুল - বিতরণ রেজিস্টার ব্যাকআপ (${today})`);
+      const body = encodeURIComponent(
+        `জানাফুল হাই স্কুল - পাঠ্যবই ও সামগ্রী বিতরণ রেজিস্টার ব্যাকআপ\n` +
+        `তারিখ: ${today}\n` +
+        `মোট রেকর্ড: ${state.records.length} টি\n` +
+        `বছরসমূহ: ${state.years.join(', ')}\n\n` +
+        `নোট: সম্পূর্ণ ডেটা সংরক্ষণের জন্য অ্যাপ থেকে ডাউনলোড করা JSON অথবা Excel (CSV) ফাইলটি এই মেইলে Attach করে Send করুন।`
+      );
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`, '_blank');
+      showToast('Gmail খুলেছে! সম্পূর্ণ ব্যাকআপের জন্য JSON/CSV ফাইলটি Attach করুন।');
+    }
+
+    function getAppsScriptCode() {
+      return [
+        'function doGet(e) {',
+        '  var ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '  var sheet = ss.getSheetByName("BackupData") || ss.insertSheet("BackupData");',
+        '  var raw = sheet.getRange("A1").getValue();',
+        '  var payload = raw ? JSON.parse(raw) : null;',
+        '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", payload: payload }))',
+        '    .setMimeType(ContentService.MimeType.JSON);',
+        '}',
+        '',
+        'function doPost(e) {',
+        '  try {',
+        '    var body = JSON.parse(e.postData.contents);',
+        '    var ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '    var sheet = ss.getSheetByName("BackupData") || ss.insertSheet("BackupData");',
+        '    var jsonStr = JSON.stringify(body.payload);',
+        '    sheet.getRange("A1").setValue(jsonStr);',
+        '    sheet.getRange("A2").setValue("Last Updated: " + new Date().toLocaleString());',
+        '',
+        '    // Readable table sheet',
+        '    var listSheet = ss.getSheetByName("Records") || ss.insertSheet("Records");',
+        '    listSheet.clear();',
+        '    var rows = [["Roll","Name","StudentID","Mobile","Class","Section","Year","Month","Item","Qty","Date","Note"]];',
+        '    (body.payload.records || []).forEach(function(r) {',
+        '      rows.push([r.roll, r.studentName, r.studentId, r.mobile, r.className, r.section, r.year, r.month, r.itemName, r.qty, r.date, r.note]);',
+        '    });',
+        '    listSheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);',
+        '',
+        '    if (body.sendEmail && body.account) {',
+        '      var blob = Utilities.newBlob(jsonStr, "application/json", "Janaphul_Backup.json");',
+        '      MailApp.sendEmail({',
+        '        to: body.account,',
+        '        subject: "জানাফুল হাই স্কুল - বিতরণ রেজিস্টার আপডেট (" + (body.payload.records || []).length + " রেকর্ড)",',
+        '        body: "আপনার বিদ্যালয়ের বিতরণ রেজিস্টারে নতুন তথ্য যুক্ত বা আপডেট করা হয়েছে। সম্পূর্ণ JSON ব্যাকআপ ফাইলটি সংযুক্ত করা হলো।",',
+        '        attachments: [blob]',
+        '      });',
+        '    }',
+        '    return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))',
+        '      .setMimeType(ContentService.MimeType.JSON);',
+        '  } catch (err) {',
+        '    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))',
+        '      .setMimeType(ContentService.MimeType.JSON);',
+        '  }',
+        '}'
+      ].join('\n');
+    }
+
+    function copyAppsScriptCode() {
+      const codeLines = getAppsScriptCode();
+      const ta = document.createElement('textarea');
+      ta.value = codeLines;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Google Apps Script কোড কপি হয়েছে! এখন Google Sheet-এ পেস্ট করুন।');
+      } catch (e) {
+        showToast('কপি করা যায়নি। নিচের কালো বক্স থেকে ম্যানুয়ালি কপি করুন।', 'warning');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const bg = type === 'success' ? 'bg-emerald-700' : type === 'warning' ? 'bg-amber-500' : 'bg-rose-600';
+      const el = document.createElement('div');
+      el.className = `${bg} text-white pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition-opacity`;
+      el.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+    }
+
+    function switchTab(tab) {
+      ['sms', 'entry', 'list', 'search', 'print', 'settings'].forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+        const btn = document.querySelector(`[data-tab="${t}"]`);
+        if (btn) {
+          const numBadge = btn.querySelector('span');
+          if (t === tab) {
+            btn.classList.add('bg-[#f0f7f4]', 'text-[#0b4f3a]', 'font-bold');
+            btn.classList.remove('text-emerald-100', 'hover:bg-white/10', 'font-semibold');
+            if (numBadge) {
+              numBadge.classList.add('bg-emerald-700', 'text-white');
+              numBadge.classList.remove('bg-white/20');
+            }
+          } else {
+            btn.classList.remove('bg-[#f0f7f4]', 'text-[#0b4f3a]', 'font-bold');
+            btn.classList.add('text-emerald-100', 'hover:bg-white/10', 'font-semibold');
+            if (numBadge) {
+              numBadge.classList.remove('bg-emerald-700');
+              numBadge.classList.add('bg-white/20', 'text-white');
+            }
+          }
+        }
+      });
+    }
+
+    function populateGlobalSelectors() {
+      const ySel = document.getElementById('global-year');
+      const prevY = ySel.value;
+      const sorted = [...state.years].sort((a, b) => b - a);
+      ySel.innerHTML = `<option value="ALL">সকল বছর</option>` + sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+      ySel.value = prevY && (prevY === 'ALL' || state.years.includes(Number(prevY))) ? prevY : String(sorted[0]);
+
+      const mSel = document.getElementById('global-month');
+      if (!mSel.innerHTML) {
+        mSel.innerHTML = `<option value="ALL">সম্পূর্ণ বছর</option>` + MONTHS.map(m => `<option value="${m}">${m}</option>`).join('');
+      }
+
+      const sSel = document.getElementById('global-section');
+      const prevS = sSel.value;
+      const secs = state.sections && state.sections.length > 0 ? state.sections : ['A', 'B'];
+      sSel.innerHTML = secs.map(sec => `<option value="${sec}">Section ${sec}</option>`).join('');
+      sSel.value = secs.includes(prevS) ? prevS : secs[0];
+    }
+
+    function syncGlobalFilters() {
+      updateKPIs();
+      populateQuickStudentDropdown();
+      renderList();
+    }
+
+    function populateQuickStudentDropdown() {
+      const sel = document.getElementById('entry-quick-student');
+      if (!sel) return;
+      const y = document.getElementById('global-year').value;
+      const c = document.getElementById('global-class').value;
+      const s = document.getElementById('global-section').value;
+
+      const map = new Map();
+      state.records.forEach(r => {
+        if ((y === 'ALL' || String(r.year) === y) && r.className === c && r.section === s) {
+          const key = `${r.roll}__${r.studentName}`;
+          if (!map.has(key)) {
+            map.set(key, { roll: r.roll, studentName: r.studentName, studentId: r.studentId || '', mobile: r.mobile || '' });
+          }
+        }
+      });
+
+      const list = [...map.values()].sort((a, b) => (Number(a.roll) || 0) - (Number(b.roll) || 0));
+      if (list.length === 0) {
+        sel.innerHTML = `<option value="">-- প্রথমে "১. ছাত্র যোগ" থেকে রোল ও নাম পেস্ট করুন বা নিচে হাতে লিখুন --</option>`;
+        return;
+      }
+
+      sel.innerHTML = `<option value="">-- Class ${c}-${s} থেকে ছাত্র বেছে নিন (${list.length} জন) --</option>` +
+        list.map((st, idx) => `<option value="${idx}" data-roll="${String(st.roll).replace(/"/g, '&quot;')}" data-name="${String(st.studentName).replace(/"/g, '&quot;')}" data-id="${String(st.studentId).replace(/"/g, '&quot;')}" data-mobile="${String(st.mobile).replace(/"/g, '&quot;')}">রোল ${st.roll} — ${st.studentName}${st.studentId ? ' (' + st.studentId + ')' : ''}</option>`).join('');
+    }
+
+    function fillEntryFromQuickStudent() {
+      const sel = document.getElementById('entry-quick-student');
+      const opt = sel?.options[sel.selectedIndex];
+      if (!opt || !opt.dataset.roll) return;
+      document.getElementById('entry-roll').value = opt.dataset.roll || '';
+      document.getElementById('entry-name').value = opt.dataset.name || '';
+      document.getElementById('entry-student-id').value = opt.dataset.id || '';
+      document.getElementById('entry-mobile').value = opt.dataset.mobile || '';
+      showToast(`রোল ${opt.dataset.roll} (${opt.dataset.name}) ফর্মে বসানো হয়েছে!`);
+    }
+
+    function handleEntrySubmit(e) {
+      e.preventDefault();
+      const roll = document.getElementById('entry-roll').value.trim();
+      const studentName = document.getElementById('entry-name').value.trim();
+      if (!roll || !studentName) return;
+
+      const yVal = document.getElementById('global-year').value;
+      const year = yVal === 'ALL' ? Math.max(...state.years) : Number(yVal);
+      const mVal = document.getElementById('global-month').value;
+      const month = mVal === 'ALL' ? MONTHS[new Date().getMonth()] : mVal;
+      const className = document.getElementById('global-class').value;
+      const section = document.getElementById('global-section').value;
+      const studentId = document.getElementById('entry-student-id').value.trim() || `ID-${className}${section}-${roll}`;
+      const mobile = document.getElementById('entry-mobile').value.trim();
+      const date = document.getElementById('entry-date').value || new Date().toISOString().slice(0, 10);
+      const note = document.getElementById('entry-note').value.trim();
+
+      const selectedBooks = [...document.querySelectorAll('input[name="entry-book"]:checked')].map(cb => cb.value);
+      const khataQty = Math.max(0, Number(document.getElementById('entry-khata-qty').value) || 0);
+      const selectedMats = [...document.querySelectorAll('input[name="entry-mat"]:checked')].map(cb => cb.value);
+
+      if (selectedBooks.length === 0 && khataQty === 0 && selectedMats.length === 0) {
+        showToast('অন্তত একটি বই, খাতা বা সামগ্রী নির্বাচন করুন।', 'warning');
+        return;
+      }
+
+      let addedCount = 0;
+      selectedBooks.forEach(bkId => {
+        const bk = state.books.find(b => b.id === bkId);
+        if (bk) {
+          state.records.push({
+            id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            roll, studentName, studentId, mobile, className, section, year, month,
+            itemId: bk.id, itemName: bk.name, qty: 1, date, note
+          });
+          addedCount++;
+        }
+      });
+
+      if (khataQty > 0) {
+        state.records.push({
+          id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          roll, studentName, studentId, mobile, className, section, year, month,
+          itemId: 'mat_khata', itemName: 'খাতা', qty: khataQty, date, note
+        });
+        addedCount++;
+      }
+
+      selectedMats.forEach(matId => {
+        const mat = MATERIALS.find(m => m.id === matId);
+        if (mat) {
+          state.records.push({
+            id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            roll, studentName, studentId, mobile, className, section, year, month,
+            itemId: mat.id, itemName: mat.name, qty: 1, date, note
+          });
+          addedCount++;
+        }
+      });
+
+      saveState();
+      updateKPIs();
+      populateQuickStudentDropdown();
+      renderList();
+      resetEntryForm();
+      showToast(`${studentName} (রোল ${roll})-এর ${addedCount} টি সামগ্রী সেভ হয়েছে!`);
+    }
+
+    function renderEntryBooksGrid() {
+      const grid = document.getElementById('entry-books-grid');
+      if (!grid) return;
+      grid.innerHTML = state.books.map(b => `
+        <label class="p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer flex items-start gap-2.5 bg-white transition">
+          <input type="checkbox" name="entry-book" value="${b.id}" class="mt-0.5 w-4 h-4 text-emerald-600 rounded" />
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">${b.name}</div>
+            <div class="text-[11px] text-slate-500">${b.sub || 'WBBSE পাঠ্যবই'}</div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function toggleAllEntryBooks(checked) {
+      document.querySelectorAll('input[name="entry-book"]').forEach(cb => cb.checked = checked);
+    }
+
+    function adjustKhata(d) {
+      const el = document.getElementById('entry-khata-qty');
+      el.value = Math.max(0, Math.min(20, (Number(el.value) || 0) + d));
+    }
+    function setKhata(v) { document.getElementById('entry-khata-qty').value = v; }
+
+    function resetEntryForm() {
+      document.getElementById('entry-form').reset();
+      document.getElementById('entry-khata-qty').value = 0;
+      document.getElementById('entry-date').valueAsDate = new Date();
+    }
+
+    function getFilteredRecords() {
+      const y = document.getElementById('global-year').value;
+      const m = document.getElementById('global-month').value;
+      const c = document.getElementById('global-class').value;
+      const s = document.getElementById('global-section').value;
+      const q = (document.getElementById('list-quick-search')?.value || '').trim().toLowerCase();
+
+      return state.records.filter(r => {
+        if (y !== 'ALL' && String(r.year) !== y) return false;
+        if (m !== 'ALL' && r.month !== m) return false;
+        if (r.className !== c || r.section !== s) return false;
+        if (state.selectedFilterItems.length > 0 && !state.selectedFilterItems.includes(r.itemId)) return false;
+        if (q && !`${r.roll} ${r.studentName} ${r.studentId} ${r.itemName}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function updateKPIs() {
+      const y = document.getElementById('global-year').value;
+      const c = document.getElementById('global-class').value;
+      const s = document.getElementById('global-section').value;
+      document.getElementById('kpi-class-label').textContent = `${c}-${s} মোট শিক্ষার্থী`;
+
+      const targetText = `টার্গেট: Class ${c} - Section ${s} (${y === 'ALL' ? Math.max(...state.years) : y})`;
+      const targetBadge = document.getElementById('photo-target-badge');
+      if (targetBadge) targetBadge.textContent = targetText;
+      const pasteBadge = document.getElementById('paste-target-badge');
+      if (pasteBadge) pasteBadge.textContent = targetText;
+
+      const secRecs = state.records.filter(r =>
+        (y === 'ALL' || String(r.year) === y) && r.className === c && r.section === s
+      );
+      const byStudent = {};
+      let totalKhata = 0;
+
+      secRecs.forEach(r => {
+        const key = `${r.roll}_${r.studentName}`;
+        if (!byStudent[key]) byStudent[key] = new Set();
+        if (state.books.some(b => b.id === r.itemId)) byStudent[key].add(r.itemId);
+        if (r.itemId === 'mat_khata') totalKhata += Number(r.qty) || 0;
+      });
+
+      const students = Object.values(byStudent);
+      const totalBooksCount = state.books.length;
+      const allBooks = students.filter(set => totalBooksCount > 0 && set.size >= totalBooksCount).length;
+      const partialBooks = students.length - allBooks;
+
+      document.getElementById('header-total-count').textContent = state.records.length;
+      document.getElementById('kpi-total-students').textContent = students.length;
+      document.getElementById('kpi-all-books').textContent = allBooks;
+      document.getElementById('kpi-partial-books').textContent = partialBooks;
+      document.getElementById('kpi-total-khata').textContent = totalKhata;
+    }
+
+    function renderFilterItemChips() {
+      const box = document.getElementById('filter-item-chips');
+      if (!box) return;
+      const allItems = [...state.books, ...MATERIALS];
+      box.innerHTML = allItems.map(item => {
+        const active = state.selectedFilterItems.includes(item.id);
+        return `<button type="button" onclick="toggleFilterItem('${item.id}')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition ${active ? 'bg-[#0b4f3a] text-white border-[#0b4f3a]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50'}">${item.name}</button>`;
+      }).join('');
+    }
+
+    function toggleFilterItem(id) {
+      const idx = state.selectedFilterItems.indexOf(id);
+      if (idx === -1) state.selectedFilterItems.push(id);
+      else state.selectedFilterItems.splice(idx, 1);
+      renderFilterItemChips();
+      renderList();
+    }
+
+    function clearFilterItems() {
+      state.selectedFilterItems = [];
+      const qEl = document.getElementById('list-quick-search');
+      if (qEl) qEl.value = '';
+      renderFilterItemChips();
+      renderList();
+    }
+
+    function renderList() {
+      const tbody = document.getElementById('list-table-body');
+      if (!tbody) return;
+      const list = getFilteredRecords().sort((a, b) => (Number(a.roll) || 0) - (Number(b.roll) || 0));
+
+      const y = document.getElementById('global-year').value;
+      const m = document.getElementById('global-month').value;
+      const c = document.getElementById('global-class').value;
+      const s = document.getElementById('global-section').value;
+      const printMeta = document.getElementById('print-meta-info');
+      if (printMeta) {
+        printMeta.textContent = `বছর: ${y === 'ALL' ? 'সকল বছর' : y} | মাস: ${m === 'ALL' ? 'সম্পূর্ণ বছর' : m} | শ্রেণি: ${c} | সেকশন: ${s} | মোট রেকর্ড: ${list.length}`;
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400 font-semibold">এই শ্রেণি ও সেকশনে এখনো কোনো রেকর্ড নেই।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(r => `
+        <tr class="hover:bg-emerald-50/40">
+          <td class="px-3 py-2 font-bold text-emerald-950">${r.roll}</td>
+          <td class="px-3 py-2">
+            <div class="font-bold text-slate-800">${r.studentName}</div>
+            <div class="text-[11px] text-slate-500">${r.studentId || ''} ${r.mobile ? '• ' + r.mobile : ''}</div>
+          </td>
+          <td class="px-3 py-2 font-semibold text-emerald-900">${r.itemName}</td>
+          <td class="px-3 py-2 text-center font-bold">${r.qty}</td>
+          <td class="px-3 py-2 text-xs text-slate-600">${r.date || ''}</td>
+          <td class="px-3 py-2 text-xs text-slate-500">${r.note || '-'}</td>
+          <td class="no-print px-3 py-2 text-center whitespace-nowrap">
+            <button onclick="openEditModal('${r.id}')" class="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg" title="এডিট"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button onclick="deleteRecord('${r.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="মুছুন"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openEditModal(id) {
+      const r = state.records.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('edit-id').value = r.id;
+      document.getElementById('edit-roll').value = r.roll;
+      document.getElementById('edit-name').value = r.studentName;
+      document.getElementById('edit-student-id').value = r.studentId || '';
+      document.getElementById('edit-mobile').value = r.mobile || '';
+      document.getElementById('edit-item-name').value = r.itemName;
+      document.getElementById('edit-qty').value = r.qty;
+      document.getElementById('edit-date').value = r.date || '';
+      document.getElementById('edit-note').value = r.note || '';
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function handleEditSave(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-id').value;
+      const idx = state.records.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      state.records[idx] = {
+        ...state.records[idx],
+        roll: document.getElementById('edit-roll').value.trim(),
+        studentName: document.getElementById('edit-name').value.trim(),
+        studentId: document.getElementById('edit-student-id').value.trim(),
+        mobile: document.getElementById('edit-mobile').value.trim(),
+        itemName: document.getElementById('edit-item-name').value.trim(),
+        qty: Number(document.getElementById('edit-qty').value) || 0,
+        date: document.getElementById('edit-date').value,
+        note: document.getElementById('edit-note').value.trim()
+      };
+      saveState();
+      closeEditModal();
+      updateKPIs();
+      populateQuickStudentDropdown();
+      renderList();
+      showToast('রেকর্ড সফলভাবে আপডেট হয়েছে!');
+    }
+
+    function deleteRecord(id) {
+      state.records = state.records.filter(x => x.id !== id);
+      saveState();
+      updateKPIs();
+      populateQuickStudentDropdown();
+      renderList();
+      showToast('রেকর্ড মুছে ফেলা হয়েছে।', 'warning');
+    }
+
+    // ======================================================
+    // UNIVERSAL COPY-PASTE STUDENT ROLL & NAME PARSER
+    // ======================================================
+    let pastedStudentsPreview = [];
+
+    function normalizeBengaliDigits(str) {
+      const bn = '০১২৩৪৫৬৭৮৯';
+      return String(str || '').replace(/[০-৯]/g, d => String(bn.indexOf(d)));
+    }
+
+    async function pasteFromClipboard() {
+      const ta = document.getElementById('sms-bulk-textarea');
+      if (!ta) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            ta.value = text;
+            parsePastedStudents();
+            showToast('ক্লিপবোর্ড থেকে তথ্য পেস্ট হয়েছে!');
+            return;
+          }
+        }
+      } catch (e) { /* fallback below */ }
+      ta.focus();
+      showToast('বক্সে ক্লিক করে Ctrl+V (বা মোবাইলে চেপে ধরে Paste) করুন।', 'warning');
+    }
+
+    function insertPasteSample() {
+      const ta = document.getElementById('sms-bulk-textarea');
+      if (!ta) return;
+      ta.value = [
+        '1\tসৌভিক মণ্ডল\tJHS-101\t9876543210',
+        '2, অঙ্কিতা দাস, JHS-102',
+        '3. রাহুল সরকার',
+        '4 - প্রিয়াঙ্কা ঘোষ',
+        '৫ অর্ণব মিত্র'
+      ].join('\n');
+      parsePastedStudents();
+      showToast('নমুনা তালিকা যুক্ত হয়েছে! নিচে প্রিভিউ দেখুন।');
+    }
+
+    function clearPasteBox() {
+      const ta = document.getElementById('sms-bulk-textarea');
+      if (ta) ta.value = '';
+      pastedStudentsPreview = [];
+      renderPastedPreviewRows();
+    }
+
+    function parsePastedStudents() {
+      const raw = (document.getElementById('sms-bulk-textarea')?.value || '').trim();
+      if (!raw) {
+        pastedStudentsPreview = [];
+        renderPastedPreviewRows();
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      let autoRoll = 1;
+
+      lines.forEach(line => {
+        const lower = line.toLowerCase();
+        if (/^(sl\.?\s*no|roll|roll\s*no|ক্রমিক|রোল)[\s,\t|:-]+(name|student|নাম|শিক্ষার্থীর)/i.test(lower)) {
+          return;
+        }
+
+        let roll = '', name = '', studentId = '', mobile = '';
+
+        if (line.includes('\t')) {
+          const cols = line.split('\t').map(c => c.trim()).filter(Boolean);
+          if (cols.length >= 2) {
+            roll = normalizeBengaliDigits(cols[0]);
+            name = cols[1];
+            studentId = cols[2] || '';
+            mobile = cols[3] || '';
+          } else if (cols.length === 1) {
+            roll = String(autoRoll);
+            name = cols[0];
+          }
+        } else if (/[,;|]/.test(line)) {
+          const cols = line.split(/[,;|]/).map(c => c.trim()).filter(Boolean);
+          if (cols.length >= 2) {
+            roll = normalizeBengaliDigits(cols[0]);
+            name = cols[1];
+            studentId = cols[2] || '';
+            mobile = cols[3] || '';
+          } else if (cols.length === 1) {
+            roll = String(autoRoll);
+            name = cols[0];
+          }
+        } else {
+          const m = line.match(/^([0-9০-৯]+)\s*[.):\-–—]?\s+(.+)$/);
+          if (m) {
+            roll = normalizeBengaliDigits(m[1]);
+            name = m[2].trim();
+          } else {
+            roll = String(autoRoll);
+            name = line;
+          }
+        }
+
+        if (name) {
+          const numRoll = parseInt(roll, 10);
+          if (!isNaN(numRoll)) autoRoll = numRoll + 1;
+          else autoRoll++;
+          parsed.push({ roll: roll || String(autoRoll - 1), name, studentId, mobile });
+        }
+      });
+
+      pastedStudentsPreview = parsed;
+      renderPastedPreviewRows();
+    }
+
+    function renderPastedPreviewRows() {
+      const wrapper = document.getElementById('paste-preview-wrapper');
+      const tbody = document.getElementById('paste-preview-body');
+      const countEl = document.getElementById('paste-detected-count');
+      if (!wrapper || !tbody || !countEl) return;
+
+      countEl.textContent = pastedStudentsPreview.length;
+      if (pastedStudentsPreview.length === 0) {
+        wrapper.classList.add('hidden');
+        tbody.innerHTML = '';
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      tbody.innerHTML = pastedStudentsPreview.map((s, idx) => `
+        <tr class="hover:bg-emerald-50/30">
+          <td class="px-2 py-1.5">
+            <input type="text" value="${String(s.roll).replace(/"/g, '&quot;')}" oninput="updatePastedPreviewRow(${idx}, 'roll', this.value)" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold" />
+          </td>
+          <td class="px-2 py-1.5">
+            <input type="text" value="${String(s.name).replace(/"/g, '&quot;')}" oninput="updatePastedPreviewRow(${idx}, 'name', this.value)" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold" />
+          </td>
+          <td class="px-2 py-1.5">
+            <input type="text" value="${String(s.studentId || '').replace(/"/g, '&quot;')}" oninput="updatePastedPreviewRow(${idx}, 'studentId', this.value)" placeholder="ঐচ্ছিক" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+          </td>
+          <td class="px-2 py-1.5 text-center">
+            <button type="button" onclick="removePastedPreviewRow(${idx})" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updatePastedPreviewRow(idx, field, val) {
+      if (pastedStudentsPreview[idx]) pastedStudentsPreview[idx][field] = val.trim();
+    }
+
+    function addPastedPreviewRow() {
+      const nextRoll = pastedStudentsPreview.length > 0
+        ? String((Number(pastedStudentsPreview[pastedStudentsPreview.length - 1].roll) || pastedStudentsPreview.length) + 1)
+        : '1';
+      pastedStudentsPreview.push({ roll: nextRoll, name: '', studentId: '', mobile: '' });
+      renderPastedPreviewRows();
+    }
+
+    function removePastedPreviewRow(idx) {
+      pastedStudentsPreview.splice(idx, 1);
+      renderPastedPreviewRows();
+    }
+
+    function loadStudentsFromSMS() {
+      if (pastedStudentsPreview.length === 0) {
+        parsePastedStudents();
+      }
+      const valid = pastedStudentsPreview.filter(s => s.roll && s.name);
+      if (valid.length === 0) {
+        showToast('অনুগ্রহ করে প্রথমে ছাত্রদের রোল ও নাম পেস্ট করুন।', 'warning');
+        return;
+      }
+
+      const yVal = document.getElementById('global-year').value;
+      const year = yVal === 'ALL' ? Math.max(...state.years) : Number(yVal);
+      const mVal = document.getElementById('global-month').value;
+      const month = mVal === 'ALL' ? MONTHS[0] : mVal;
+      const className = document.getElementById('global-class').value;
+      const section = document.getElementById('global-section').value;
+      const date = new Date().toISOString().slice(0, 10);
+
+      valid.forEach(s => {
+        state.records.push({
+          id: 'paste_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          roll: s.roll,
+          studentName: s.name,
+          studentId: s.studentId || `ID-${className}${section}-${s.roll}`,
+          mobile: s.mobile || '',
+          className, section, year, month,
+          itemId: 'mat_khata', itemName: 'খাতা', qty: 0, date, note: 'কপি-পেস্ট তালিকা থেকে লোড'
+        });
+      });
+
+      saveState();
+      updateKPIs();
+      populateQuickStudentDropdown();
+      renderList();
+      clearPasteBox();
+      showToast(`Class ${className}-${section}-এ ${valid.length} জন শিক্ষার্থী সফলভাবে যুক্ত হয়েছে!`);
+      switchTab('entry');
+    }
+
+    // ======================================================
+    // ATTENDANCE REGISTER PHOTO SCANNER (GEMINI VISION AI)
+    // ======================================================
+    let scannedPhotoBase64 = '';
+    let scannedStudentsList = [];
+
+    function handlePhotoSelect(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1600;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          scannedPhotoBase64 = dataUrl.split(',')[1];
+
+          document.getElementById('photo-preview-img').src = dataUrl;
+          document.getElementById('photo-preview-wrapper').classList.remove('hidden');
+          document.getElementById('photo-clear-btn').classList.remove('hidden');
+          showToast('ছবি লোড হয়েছে! এখন "ছবি থেকে নাম ও রোল স্ক্যান করুন" বাটনে ক্লিক করুন।');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function clearPhotoScanner() {
+      scannedPhotoBase64 = '';
+      scannedStudentsList = [];
+      document.getElementById('photo-preview-img').src = '';
+      document.getElementById('photo-preview-wrapper').classList.add('hidden');
+      document.getElementById('photo-clear-btn').classList.add('hidden');
+      document.getElementById('photo-results-wrapper').classList.add('hidden');
+      document.getElementById('scanned-rows-body').innerHTML = '';
+    }
+
+    async function fetchWithBackoff(url, options, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(url, options);
+          if (response.ok) return response;
+          if (response.status !== 429 && response.status < 500) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+        }
+        await new Promise(resolve => setTimeout(resolve, delay));
+        delay *= 2;
+      }
+      throw new Error('Request failed after retries');
+    }
+
+    async function scanAttendancePhoto() {
+      if (!scannedPhotoBase64) {
+        showToast('প্রথমে অ্যাটেনডেন্স খাতার একটি ছবি তুলুন বা আপলোড করুন।', 'warning');
+        return;
+      }
+
+      const scanBtn = document.getElementById('photo-scan-btn');
+      const loadingEl = document.getElementById('photo-scan-loading');
+      scanBtn.disabled = true;
+      scanBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      loadingEl.classList.remove('hidden');
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const prompt = "Extract all student roll numbers and names from this school attendance register photo. The text may be handwritten or printed in Bengali or English. Preserve the original language (Bengali or English) of each student's name accurately. If Student ID or mobile number is visible, extract it; otherwise leave it as an empty string. Return only the structured JSON array sorted by roll number.";
+
+        const payload = {
+          contents: [
+            {
+              role: "user",
+              parts: [
+                { text: prompt },
+                {
+                  inlineData: {
+                    mimeType: "image/jpeg",
+                    data: scannedPhotoBase64
+                  }
+                }
+              ]
+            }
+          ],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  roll: { type: "STRING" },
+                  name: { type: "STRING" },
+                  studentId: { type: "STRING" },
+                  mobile: { type: "STRING" }
+                },
+                required: ["roll", "name"]
+              }
+            }
+          }
+        };
+
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty AI response');
+
+        const parsed = JSON.parse(rawText);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          showToast('ছবি থেকে কোনো নাম ও রোল শনাক্ত করা যায়নি। আরও স্পষ্ট ছবি দিন।', 'warning');
+          return;
+        }
+
+        scannedStudentsList = parsed.map((s, i) => ({
+          roll: String(s.roll || i + 1).trim(),
+          name: String(s.name || '').trim(),
+          studentId: String(s.studentId || '').trim(),
+          mobile: String(s.mobile || '').trim()
+        })).filter(s => s.name);
+
+        renderScannedRows();
+        document.getElementById('photo-results-wrapper').classList.remove('hidden');
+        showToast(`মোট ${scannedStudentsList.length} জন শিক্ষার্থীর নাম ও রোল পাওয়া গেছে! যাচাই করে লোড করুন।`);
+      } catch (err) {
+        console.error(err);
+        showToast('ছবি স্ক্যান করা যায়নি। ইন্টারনেট সংযোগ ও ছবির স্পষ্টতা চেক করে আবার চেষ্টা করুন।', 'error');
+      } finally {
+        scanBtn.disabled = false;
+        scanBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+        loadingEl.classList.add('hidden');
+      }
+    }
+
+    function renderScannedRows() {
+      const tbody = document.getElementById('scanned-rows-body');
+      document.getElementById('scanned-count').textContent = scannedStudentsList.length;
+      tbody.innerHTML = scannedStudentsList.map((s, idx) => `
+        <tr class="hover:bg-emerald-50/30">
+          <td class="px-2 py-1.5">
+            <input type="text" value="${s.roll.replace(/"/g, '&quot;')}" oninput="updateScannedRow(${idx}, 'roll', this.value)" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold" />
+          </td>
+          <td class="px-2 py-1.5">
+            <input type="text" value="${s.name.replace(/"/g, '&quot;')}" oninput="updateScannedRow(${idx}, 'name', this.value)" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold" />
+          </td>
+          <td class="px-2 py-1.5">
+            <input type="text" value="${(s.studentId || '').replace(/"/g, '&quot;')}" oninput="updateScannedRow(${idx}, 'studentId', this.value)" placeholder="ঐচ্ছিক" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+          </td>
+          <td class="px-2 py-1.5 text-center">
+            <button type="button" onclick="removeScannedRow(${idx})" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateScannedRow(idx, field, val) {
+      if (scannedStudentsList[idx]) scannedStudentsList[idx][field] = val.trim();
+    }
+
+    function addScannedRow() {
+      const nextRoll = scannedStudentsList.length > 0 ? String((Number(scannedStudentsList[scannedStudentsList.length - 1].roll) || scannedStudentsList.length) + 1) : '1';
+      scannedStudentsList.push({ roll: nextRoll, name: '', studentId: '', mobile: '' });
+      renderScannedRows();
+    }
+
+    function removeScannedRow(idx) {
+      scannedStudentsList.splice(idx, 1);
+      renderScannedRows();
+    }
+
+    function confirmLoadScannedStudents() {
+      const valid = scannedStudentsList.filter(s => s.roll && s.name);
+      if (valid.length === 0) {
+        showToast('লোড করার মতো কোনো সঠিক নাম ও রোল নেই।', 'warning');
+        return;
+      }
+
+      const yVal = document.getElementById('global-year').value;
+      const year = yVal === 'ALL' ? Math.max(...state.years) : Number(yVal);
+      const mVal = document.getElementById('global-month').value;
+      const month = mVal === 'ALL' ? MONTHS[0] : mVal;
+      const className = document.getElementById('global-class').value;
+      const section = document.getElementById('global-section').value;
+      const date = new Date().toISOString().slice(0, 10);
+
+      valid.forEach(s => {
+        state.records.push({
+          id: 'ocr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          roll: s.roll,
+          studentName: s.name,
+          studentId: s.studentId || `ID-${className}${section}-${s.roll}`,
+          mobile: s.mobile || '',
+          className, section, year, month,
+          itemId: 'mat_khata', itemName: 'খাতা', qty: 0, date, note: 'অ্যাটেনডেন্স খাতার ছবি থেকে লোড'
+        });
+      });
+
+      saveState();
+      updateKPIs();
+      populateQuickStudentDropdown();
+      renderList();
+      clearPhotoScanner();
+      showToast(`Class ${className}-${section}-এ ${valid.length} জন শিক্ষার্থীর নাম ও রোল সফলভাবে লোড হয়েছে!`);
+      switchTab('entry');
+    }
+
+    function handleAdvancedSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('advanced-search-input').value.trim().toLowerCase();
+      const box = document.getElementById('search-results-container');
+      if (!q) return;
+      const matches = state.records.filter(r => `${r.studentId} ${r.studentName} ${r.mobile} ${r.className} ${r.section} ${r.roll} ${r.year}`.toLowerCase().includes(q));
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 text-sm">কোনো তথ্য পাওয়া যায়নি।</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto"><table class="w-full text-left text-xs sm:text-sm"><thead class="bg-emerald-50 text-emerald-950 font-bold"><tr><th class="p-3">বছর/মাস</th><th class="p-3">নাম ও ID</th><th class="p-3">শ্রেণি/রোল</th><th class="p-3">সামগ্রী</th><th class="p-3 text-center">মোট</th><th class="p-3">তারিখ</th></tr></thead><tbody class="divide-y divide-slate-100">${matches.map(r => `<tr><td class="p-3 font-bold">${r.year} (${r.month})</td><td class="p-3 font-semibold">${r.studentName} <span class="text-xs text-emerald-700">(${r.studentId})</span></td><td class="p-3">${r.className}-${r.section} | রোল ${r.roll}</td><td class="p-3 font-bold">${r.itemName}</td><td class="p-3 text-center font-bold">${r.qty}</td><td class="p-3 text-xs">${r.date}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+
+    function renderSettings() {
+      const yearListEl = document.getElementById('settings-year-list');
+      if (yearListEl) {
+        yearListEl.innerHTML = [...state.years].sort((a, b) => b - a).map(y => `<span class="px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">${y}</span>`).join('');
+      }
+
+      const secListEl = document.getElementById('settings-section-list');
+      if (secListEl) {
+        const secs = state.sections && state.sections.length > 0 ? state.sections : ['A', 'B'];
+        secListEl.innerHTML = secs.map(sec => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">
+            Section ${sec}
+            ${secs.length > 1 ? `<button type="button" onclick="removeSection('${sec}')" title="সেকশন বাদ দিন" class="w-5 h-5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></button>` : ''}
+          </span>
+        `).join('');
+      }
+
+      const bookListEl = document.getElementById('settings-book-list');
+      if (bookListEl) {
+        bookListEl.innerHTML = state.books.map(b => `
+          <div class="flex items-center justify-between px-3 py-2.5">
+            <span class="text-sm font-semibold text-slate-800">${b.name}</span>
+            <button onclick="openRenameModal('${b.id}')" class="px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">নাম পরিবর্তন</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function addManualSection() {
+      const input = document.getElementById('manual-section-input');
+      const sec = (input.value || '').trim().toUpperCase();
+      if (!sec) {
+        showToast('নতুন সেকশনের নাম লিখুন (যেমন: C বা D)।', 'warning');
+        return;
+      }
+      if (state.sections.includes(sec)) {
+        showToast(`Section ${sec} আগে থেকেই আছে।`, 'warning');
+        return;
+      }
+      state.sections.push(sec);
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast(`Section ${sec} সফলভাবে যুক্ত হয়েছে!`);
+    }
+
+    function autoAddNextSection() {
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      const nextSec = alphabet.find(letter => !state.sections.includes(letter));
+      if (!nextSec) {
+        showToast('সকল অক্ষর (A-Z) ইতিমধ্যেই যুক্ত আছে।', 'warning');
+        return;
+      }
+      state.sections.push(nextSec);
+      saveState();
+      renderAll();
+      showToast(`নতুন Section ${nextSec} অটো যুক্ত হয়েছে!`);
+    }
+
+    function removeSection(sec) {
+      if (state.sections.length <= 1) {
+        showToast('অন্তত ১টি সেকশন থাকতে হবে।', 'warning');
+        return;
+      }
+      state.sections = state.sections.filter(s => s !== sec);
+      saveState();
+      renderAll();
+      showToast(`Section ${sec} তালিকা থেকে সরানো হয়েছে।`, 'warning');
+    }
+
+    function addManualYear() {
+      const y = Number(document.getElementById('manual-year-input').value);
+      if (!y || state.years.includes(y)) return;
+      state.years.push(y);
+      document.getElementById('manual-year-input').value = '';
+      saveState(); renderAll();
+      showToast(`${y} সাল যুক্ত হয়েছে!`);
+    }
+
+    function autoRolloverYear() {
+      const next = Math.max(...state.years) + 1;
+      state.years.push(next);
+      saveState(); renderAll();
+      showToast(`নতুন বছর ${next} অটো তৈরি হয়েছে!`);
+    }
+
+    function addNewBookItem() {
+      const name = document.getElementById('new-book-input').value.trim();
+      if (!name) return;
+      state.books.push({ id: 'bk_' + Date.now(), name, sub: 'কাস্টম যুক্ত' });
+      document.getElementById('new-book-input').value = '';
+      saveState(); renderAll();
+      showToast(`"${name}" যুক্ত হয়েছে!`);
+    }
+
+    function openRenameModal(id) {
+      const b = state.books.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('rename-id').value = b.id;
+      document.getElementById('rename-input').value = b.name;
+      document.getElementById('rename-modal').classList.remove('hidden');
+    }
+
+    function closeRenameModal() { document.getElementById('rename-modal').classList.add('hidden'); }
+
+    function confirmRename() {
+      const id = document.getElementById('rename-id').value;
+      const newName = document.getElementById('rename-input').value.trim();
+      const idx = state.books.findIndex(x => x.id === id);
+      if (idx !== -1 && newName) {
+        state.books[idx].name = newName;
+        saveState(); closeRenameModal(); renderAll();
+        showToast('নাম পরিবর্তন হয়েছে। পুরনো বছরের রেকর্ডের নাম অপরিবর্তিত আছে!');
+      }
+    }
+
+    function printFilteredReport() {
+      applyPrintSignatoryUI();
+      switchTab('list');
+      setTimeout(() => window.print(), 200);
+    }
+
+    function applyPrintSignatoryUI() {
+      const label = state.printSignatory || 'শ্রেণি শিক্ষক / লাইব্রেরিয়ান';
+      const sigEl = document.getElementById('print-sig-left');
+      const selEl = document.getElementById('print-signatory-select');
+      if (sigEl) sigEl.textContent = `${label}-এর স্বাক্ষর`;
+      if (selEl) selEl.value = label;
+    }
+
+    function updatePrintSignatory() {
+      const selEl = document.getElementById('print-signatory-select');
+      if (!selEl) return;
+      state.printSignatory = selEl.value;
+      applyPrintSignatoryUI();
+      saveState();
+      showToast(`প্রিন্ট স্বাক্ষর "${state.printSignatory}" সেট করা হয়েছে।`);
+    }
+
+    function exportCSV() {
+      const headers = ['Roll', 'Name', 'Student ID', 'Mobile', 'Class', 'Section', 'Year', 'Month', 'Item', 'Qty', 'Date', 'Note'];
+      const rows = state.records.map(r => [r.roll, r.studentName, r.studentId, r.mobile, r.className, r.section, r.year, r.month, r.itemName, r.qty, r.date, r.note]);
+      const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${v || ''}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `Janaphul_WBBSE_Distribution.csv`;
+      a.click();
+    }
+
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ account: 'janaphulhighschooldistribution@gmail.com', data: state }, null, 2)], { type: 'application/json' }));
+      a.download = `Janaphul_WBBSE_Backup.json`;
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const d = parsed.data || parsed;
+          if (d.years && d.books && d.records) {
+            state = { ...state, ...d };
+            saveState(); renderAll();
+            showToast('ব্যাকআপ থেকে সকল তথ্য রিস্টোর হয়েছে!');
+          }
+        } catch { showToast('সঠিক JSON ফাইল দিন।', 'warning'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadCleanHtml() {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'janaphul_distribution_app.html';
+      a.click();
+    }
+
+    function renderAll() {
+      populateGlobalSelectors();
+      renderEntryBooksGrid();
+      renderFilterItemChips();
+      renderSettings();
+      applyPrintSignatoryUI();
+      updateKPIs();
+      populateQuickStudentDropdown();
+      renderList();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      document.getElementById('entry-date').valueAsDate = new Date();
+      const previewEl = document.getElementById('apps-script-preview');
+      if (previewEl) previewEl.value = getAppsScriptCode();
+      updateSyncUI();
+      renderAll();
+    });
+  </script>
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.log('Service Worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body></html>
